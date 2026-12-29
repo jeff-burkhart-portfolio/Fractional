@@ -1,307 +1,127 @@
 import { Link } from 'react-router-dom';
 import Container from '../components/Container';
 import Seo from '../components/Seo';
-import { siteConfig } from '../siteConfig';
 
-function Section({ title, children }) {
+const CASES = [
+  {
+    title: 'Moving a team to AI-driven development',
+    where: 'ReasonOS, an early-stage engineering platform',
+    situation:
+      'We were building a platform for safe agentic development, and wanted to work that way ourselves. The risk was speed without control: agents can produce a lot of code quickly, and not all of it should ship.',
+    did: [
+      'Moved the team to a fully agentic process, with shared standards, one owner per issue, independent review and automated checks',
+      'Set the policy for what agents may do, including scoped access and actions they may never take',
+      'Gave agents access to the platform through roughly 300 tools',
+      'Designed a 30-task evaluation with fixed thresholds for safety, cost and accuracy',
+    ],
+    outcome: [
+      'Merge to live went from 10 to 12 hours with manual steps to under an hour with none',
+      'Three people own the work, with 8 reverts in about 6,100 commits',
+      'Security review stopped a path-traversal flaw before release',
+    ],
+  },
+  {
+    title: 'Restoring reliability and growing the team',
+    where: 'Consumer IoT platform',
+    situation:
+      'A platform supporting millions of connected products had growing reliability problems, long deployment cycles and tired on-call engineers. Cloud costs were rising while confidence in delivery was falling.',
+    did: [
+      'Grew the team from 4 to 30 engineers and promoted five into leadership',
+      'Established a production engineering function, observability and incident response',
+      'Rebuilt CI/CD, moved monolithic services to microservices and introduced self-service infrastructure',
+      'Built security into delivery',
+    ],
+    outcome: [
+      'Uptime improved to 99.9%',
+      'Deployments went from 4 hours to 25 minutes, and major releases from 2 a year to 10',
+      'AWS spend stayed flat while the customer base grew 40%',
+    ],
+  },
+  {
+    title: 'Scaling cloud, data and SRE for rapid growth',
+    where: 'Deep tech company',
+    situation:
+      'A fast-growing company needed cloud and data platforms for compute-heavy scientific work. The team was small, and delivery risk rose with each milestone.',
+    did: [
+      'Grew the cloud, data engineering and SRE teams from 4 to 25',
+      'Broke up the monolith and moved services to Kubernetes',
+      'Built data and job pipelines for parallel computing',
+    ],
+    outcome: [
+      'Core job runs went from 12 hours to 45 minutes',
+      'More than 100 scientists gained analytics and machine learning they could rely on',
+    ],
+  },
+  {
+    title: 'Changing how 13 teams deliver',
+    where: 'Enterprise software company',
+    situation:
+      'A global organization was shipping once a year, struggling to coordinate, and running a legacy platform in its own data centers.',
+    did: [
+      'Led more than 100 engineers across 13 teams in the US, Europe and India',
+      'Moved the platform to AWS and rebuilt it as multi-tenant SaaS',
+      'Turned QA into a quality engineering practice, with modern CI',
+    ],
+    outcome: ['Releases went from annual to quarterly', 'Teams became better aligned and more predictable'],
+  },
+  {
+    title: 'Speeding up partner launches',
+    where: 'Consumer media platform',
+    situation:
+      'The business depended on complex integrations with major partners. External deployments were slow and brittle, and they were limiting growth.',
+    did: [
+      'Led a server engineering organization of about 60',
+      'Simplified partner releases and integration workflows',
+      'Worked directly with partners on technical and delivery plans',
+    ],
+    outcome: ['Partner deployments went from 8 weeks to 2 days', 'Major partners came on board faster'],
+  },
+];
+
+function List({ title, items }) {
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
-      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-      <div className="mt-6 space-y-6">{children}</div>
-    </section>
-  );
-}
-
-function Subhead({ children }) {
-  return <h3 className="text-sm font-semibold tracking-tight text-gray-900">{children}</h3>;
-}
-
-function Bullets({ items }) {
-  return (
-    <ul className="space-y-2 text-sm text-gray-700">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3">
-          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
+    <div>
+      <h3 className="font-medium text-gray-900">{title}</h3>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-gray-700 marker:text-sand-dark">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 export default function CaseStudies() {
-  const calendarUrl = siteConfig.calendarUrl;
-
   return (
     <div className="bg-gray-50">
       <Seo
         title="Case Studies"
-        description="Representative case studies illustrating the types of situations Jeff Burkhart steps into as a fractional or interim engineering leader."
+        description="Real results from Jeff Burkhart’s work leading AI adoption, reliability, platform and organizational change."
       />
-      <Container className="py-20">
+      <Container className="py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="text-4xl font-semibold tracking-tight">Case Studies</h1>
-              <p className="mt-3 text-gray-700">
-                These examples illustrate the types of situations I step into as a fractional or interim engineering leader.
-                Company names are omitted where appropriate, but outcomes are representative of real work.
-              </p>
-            </div>
-          </div>
-
+          <h1 className="text-4xl font-semibold tracking-tight">Case Studies</h1>
+          <p className="mt-4 max-w-prose text-lg text-gray-700">
+            Five situations I’ve led teams through, what we did and what changed.
+          </p>
           <div className="mt-10 space-y-8">
-            <Section title="Stabilizing Reliability and Delivery at Scale (Consumer IoT Platform)">
-              <div>
-                <Subhead>Situation</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  A large consumer IoT platform supporting millions of users was experiencing increasing reliability issues,
-                  long deployment cycles, and growing on-call fatigue. Cloud costs were rising while delivery confidence was declining.
-                </p>
-              </div>
-              <div>
-                <Subhead>What I did</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Established a dedicated production engineering / SRE function',
-                      'Introduced modern observability, incident response practices, and runbooks',
-                      'Re-architected CI/CD pipelines and decoupled tightly coupled services',
-                      'Implemented DevSecOps controls and self-service infrastructure as code',
-                    ]}
-                  />
+            {CASES.map(({ title, where, situation, did, outcome }) => (
+              <article key={title} className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+                <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+                <p className="mt-1 text-gray-600">{where}</p>
+                <p className="mt-4 max-w-prose leading-relaxed text-gray-700">{situation}</p>
+                <div className="mt-6 grid gap-8 md:grid-cols-2">
+                  <List title="What we did" items={did} />
+                  <List title="What changed" items={outcome} />
                 </div>
-              </div>
-              <div>
-                <Subhead>Outcome</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Scaled the platform by ~40% while keeping AWS spend flat',
-                      'Reduced deployment time by ~90% (from hours to minutes)',
-                      'Improved uptime to ~99.9%',
-                      'Significantly reduced operational stress on engineering teams',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>How this applies fractionally</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  This is a common scenario when reliability problems have become leadership problems. Fractional VP-level focus helps
-                  stabilize systems and teams while creating space for longer-term hiring decisions.
-                </p>
-              </div>
-            </Section>
-
-            <Section title="Scaling Cloud, Data, and SRE for a High-Growth Deep Tech Company">
-              <div>
-                <Subhead>Situation</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  A rapidly growing deep-tech company needed to scale cloud infrastructure and data platforms to support compute-heavy
-                  scientific workloads. The existing team was small, and delivery risk increased with each growth milestone.
-                </p>
-              </div>
-              <div>
-                <Subhead>What I did</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Built and led cloud, data engineering, and SRE teams (4 → 25 engineers)',
-                      'Containerized core services and deployed Kubernetes for scalability',
-                      'Designed job execution and data pipelines to support parallel compute workloads',
-                      'Introduced CI/CD, automation, and operational maturity across teams',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>Outcome</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Improved platform performance by orders of magnitude',
-                      'Enabled reliable parallel compute at scale',
-                      'Created a foundation that allowed scientific teams to move faster with confidence',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>How this applies fractionally</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  Fractional leadership is effective when teams are growing faster than leadership capacity. The goal is to put durable
-                  systems and org design in place — not just keep up.
-                </p>
-              </div>
-            </Section>
-
-            <Section title="Accelerating Enterprise Software Delivery Through Cloud and Agile Transformation">
-              <div>
-                <Subhead>Situation</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  An enterprise software organization with global teams was shipping annually, struggling with coordination, and operating
-                  a legacy data-center-based platform.
-                </p>
-              </div>
-              <div>
-                <Subhead>What I did</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Led a global engineering organization (100+ engineers across 13 teams)',
-                      'Migrated core services from on-prem to AWS',
-                      'Introduced Agile execution at scale and modern CI pipelines',
-                      'Re-architected the platform into a multi-tenant SaaS offering',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>Outcome</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Increased release frequency by ~300% (annual → quarterly)',
-                      'Improved cross-team alignment and predictability',
-                      'Reduced infrastructure complexity and operational risk',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>How this applies fractionally</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  This pattern shows up when delivery issues are rooted in org design and architecture, not individual performance.
-                  Fractional leadership helps reset execution without wholesale disruption.
-                </p>
-              </div>
-            </Section>
-
-            <Section title="Reducing Partner Integration Timelines in a Large Media Platform">
-              <div>
-                <Subhead>Situation</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  A consumer media platform depended on complex integrations with major partners. External deployments were slow, brittle,
-                  and limiting business growth.
-                </p>
-              </div>
-              <div>
-                <Subhead>What I did</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Led server engineering and production infrastructure teams (~60 engineers)',
-                      'Streamlined partner release processes and external integration workflows',
-                      'Introduced distributed service architecture and production engineering practices',
-                      'Worked directly with partners on technical and delivery alignment',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>Outcome</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Reduced partner deployment timelines by ~85%',
-                      'Enabled faster onboarding of major partners',
-                      'Improved internal and external delivery confidence',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>How this applies fractionally</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  When external commitments are at risk, experienced leadership can quickly stabilize execution and protect business relationships.
-                </p>
-              </div>
-            </Section>
-
-            <Section title="Designing and Launching an AI-First Engineering Platform (Early-Stage)">
-              <div>
-                <Subhead>Situation</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  An early-stage company needed to design and deliver an AI-first platform integrating infrastructure provisioning, CI/CD,
-                  observability, and developer workflows — while building the initial engineering team.
-                </p>
-              </div>
-              <div>
-                <Subhead>What I did</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Defined technical vision and engineering standards',
-                      'Hardened core build systems for production-scale usage',
-                      'Expanded platform support for modern languages and workloads',
-                      'Recruited and led the initial distributed engineering team',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>Outcome</Subhead>
-                <div className="mt-3">
-                  <Bullets
-                    items={[
-                      'Improved platform reliability and developer adoption',
-                      'Expanded the range of supported workloads and teams',
-                      'Established a scalable foundation for future growth',
-                    ]}
-                  />
-                </div>
-              </div>
-              <div>
-                <Subhead>How this applies fractionally</Subhead>
-                <p className="mt-2 text-sm text-gray-700">
-                  Fractional leadership is often most valuable at inflection points — when clarity, standards, and early execution discipline
-                  matter more than headcount.
-                </p>
-              </div>
-            </Section>
-
-            <section className="rounded-3xl border border-gray-200 bg-gray-50 p-8">
-              <h2 className="text-2xl font-semibold tracking-tight">A common pattern</h2>
-              <p className="mt-4 text-gray-700">
-                Across these engagements, the pattern is consistent:
-              </p>
-              <div className="mt-4">
-                <Bullets
-                  items={[
-                    'Complexity increased faster than leadership bandwidth',
-                    'Reliability, delivery, or cost issues became executive concerns',
-                    'Teams needed calm, experienced leadership to stabilize and reset',
-                  ]}
-                />
-              </div>
-
-              <p className="mt-6 text-gray-700">Fractional engagement allows companies to address these challenges quickly, without committing to a full-time executive before the situation is clear.</p>
-
-              <div className="mt-8">
-                {calendarUrl ? (
-                  <a
-                    href={calendarUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex rounded-2xl bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-800"
-                  >
-                    Talk through your situation (30-minute intro call)
-                  </a>
-                ) : (
-                  <Link
-                    to="/#contact"
-                    className="inline-flex rounded-2xl bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-800"
-                  >
-                    Talk through your situation (30-minute intro call)
-                  </Link>
-                )}
-              </div>
-            </section>
+              </article>
+            ))}
           </div>
+          <Link to="/#contact" className="mt-10 inline-flex rounded-2xl bg-ink px-5 py-3 text-sm font-medium text-white hover:bg-ink-light">
+            Get in touch
+          </Link>
         </div>
       </Container>
     </div>
   );
 }
-

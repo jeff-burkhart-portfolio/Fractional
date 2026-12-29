@@ -1,59 +1,45 @@
 import { Link } from 'react-router-dom';
 import Container from './Container';
+import { siteConfig } from '../siteConfig';
+
+const link = 'hover:text-gray-900';
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="border-t border-gray-200 bg-white">
       <Container className="py-10">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <div className="font-semibold tracking-tight">Jeff Burkhart Engineering</div>
-            <p className="mt-2 text-sm text-gray-600">
-              Fractional engineering leadership for teams building cloud- and AI-first systems.
+            <div className="font-semibold tracking-tight">{siteConfig.brandName}</div>
+            <p className="mt-2 max-w-xs text-sm text-gray-600">
+              Leading engineering teams through the shift to AI. Based in Gig Harbor, Washington.
             </p>
           </div>
 
           <div className="text-sm">
             <div className="font-medium text-gray-900">Explore</div>
             <ul className="mt-3 space-y-2 text-gray-600">
-              <li>
-                <Link className="hover:text-gray-900" to="/#services">Services</Link>
-              </li>
-              <li>
-                <Link className="hover:text-gray-900" to="/recommendations">Recommendations</Link>
-              </li>
-              <li>
-                <Link className="hover:text-gray-900" to="/case-studies">Case studies</Link>
-              </li>
-              <li>
-                <Link className="hover:text-gray-900" to="/philosophy">Engineering & AI Governance philosophy</Link>
-              </li>
-              <li>
-                <Link className="hover:text-gray-900" to="/#contact">Contact</Link>
-              </li>
+              <li><Link className={link} to="/about">About</Link></li>
+              <li><Link className={link} to="/how-i-lead">How I Lead</Link></li>
+              <li><Link className={link} to="/case-studies">Case Studies</Link></li>
+              <li><Link className={link} to="/recommendations">Recommendations</Link></li>
+              <li><Link className={link} to="/fractional">Fractional and interim work</Link></li>
             </ul>
           </div>
 
           <div className="text-sm">
-            <div className="font-medium text-gray-900">Engagements</div>
+            <div className="font-medium text-gray-900">Get in touch</div>
             <ul className="mt-3 space-y-2 text-gray-600">
-              <li>Advisory</li>
-              <li>Fractional Director / Senior Director</li>
-              <li>Interim VP-level leadership</li>
+              <li><a className={`${link} break-all`} href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+              <li><a className={link} href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><Link className={link} to="/resume">Resume</Link></li>
             </ul>
           </div>
         </div>
-
-        <div className="mt-10 flex flex-col gap-2 border-t border-gray-200 pt-6 text-sm text-gray-600 md:flex-row md:items-center md:justify-between">
-          <div>© {year} Jeff Burkhart Engineering</div>
-          <div className="flex gap-4">
-            <Link className="hover:text-gray-900" to="/#contact">Work together</Link>
-          </div>
+        <div className="mt-10 border-t border-gray-200 pt-6 text-sm text-gray-600">
+          © {new Date().getFullYear()} {siteConfig.brandName}
         </div>
       </Container>
     </footer>
   );
 }
-
