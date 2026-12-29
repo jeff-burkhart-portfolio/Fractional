@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const DEFAULT_TITLE = 'Jeff Burkhart Engineering';
+const DEFAULT_TITLE = 'Jeff Burkhart';
 
 export default function Seo({ title, description }) {
   useEffect(() => {
