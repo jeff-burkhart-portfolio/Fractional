@@ -15,7 +15,7 @@ export default function Recommendations() {
             <div>
               <h1 className="text-4xl font-semibold tracking-tight">Recommendations</h1>
               <p className="mt-3 text-gray-700">
-                A few notes from people I’ve worked with across engineering leadership, DevOps, SRE, and platform teams — spanning more than two decades, from early-career managers I’ve mentored to CTOs and directors I’ve worked alongside. They reflect the kind of leader I try to be consistently, not just when it’s easy.
+                Notes from people who have reported to me, worked beside me and hired with me.
               </p>
             </div>
           </div>
@@ -184,10 +184,10 @@ export default function Recommendations() {
           </div>
           <div className="flex justify-start mt-8">
             <Link
-              to="/?intent=describe#contact"
-              className="inline-flex w-fit rounded-2xl bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-800"
+              to="/#contact"
+              className="inline-flex w-fit rounded-2xl bg-ink px-5 py-3 text-sm font-medium text-white hover:bg-ink-light"
             >
-              Talk through your situation
+              Get in touch
             </Link>
           </div>
         </div>

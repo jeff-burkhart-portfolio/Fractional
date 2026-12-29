@@ -1,121 +1,65 @@
 import { Link } from 'react-router-dom';
 import Container from '../components/Container';
 import Seo from '../components/Seo';
-import { siteConfig } from '../siteConfig';
+
+const ROLES = [
+  { company: 'ReasonOS', role: 'Founding Head of Engineering', note: 'First engineer. AI-first platform for safe agentic cloud development.' },
+  { company: 'Sleep Number', role: 'Sr. Director, DevOps and DevSecOps', note: 'Platform, reliability and security for 2.25M connected beds.' },
+  { company: 'Zymergen', role: 'Sr. Engineering Director', note: 'Cloud, data engineering and SRE for 100+ scientists.' },
+  { company: 'CollabNet', role: 'Sr. Engineering Director', note: '100+ engineers across 13 teams in the US, Europe and India.' },
+  { company: 'Attensity', role: 'Engineering Director', note: 'Language and sentiment analysis on more than 2TB of data a day.' },
+  { company: 'TiVo', role: 'Engineering Director', note: 'The 60-person Server Engineering organization.' },
+];
 
 export default function Jeff() {
-  const calendarUrl = siteConfig.calendarUrl;
-
   return (
     <div className="bg-gray-50">
       <Seo
-        title="Jeff Burkhart — Engineering Leadership"
-        description="Fractional Platform / SRE / Cloud Engineering Leadership. Download resume, book an intro call, or view case studies."
+        title="About"
+        description="Jeff Burkhart is an engineering leader based in Gig Harbor, Washington. Founding Head of Engineering at ReasonOS, previously Sleep Number, Zymergen, CollabNet and TiVo."
       />
-      <Container className="py-20">
-        <div className="mx-auto max-w-4xl">
-          <div className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm">
-            <div className="text-sm text-gray-500">Jeff Burkhart — Engineering Leadership</div>
-            <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight">Jeff Burkhart</h1>
-            <div className="mt-4 text-lg text-gray-900">
-              Fractional Platform / SRE / Cloud Engineering Leadership
+      <Container className="py-16 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+          <div>
+            <h1 className="text-4xl font-semibold tracking-tight">About Jeff</h1>
+            <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-gray-700">
+              <p>
+                I’m an engineering leader based in Gig Harbor, Washington. I’ve been the first engineer at two startups and
+                led an organization of more than 100, so I know what a team needs at each stage.
+              </p>
+              <p>
+                I’m often the bridge between engineers and executives. I listen, I say the hard thing kindly, and I help
+                people find the version of a problem they can solve together. Years of inner work have taught me to respond
+                instead of react, which matters most when things get tense.
+              </p>
+              <p>
+                I have a strong technical background in platform, cloud and reliability. Today I build by directing and
+                reviewing AI agents. My best work, though, is setting other people up to do theirs.
+              </p>
             </div>
-            <p className="mt-3 text-gray-700">
-              I help teams stabilize reliability, scale platform engineering, and build governable AI infrastructure.
-            </p>
-
-            <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-4">
-              <div className="text-sm font-semibold text-gray-900">AI Governance & Distributed Systems</div>
-              <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-                  <span>Control planes and policy engines define what agents can do.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-                  <span>Identity, least privilege, and verification become agent guardrails.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
-                  <span>Reliability signals (SLOs/SLIs) become safety boundaries.</span>
-                </li>
-              </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="/Jeff_Burkhart_Resume.pdf" download className="rounded-2xl bg-ink px-5 py-3 text-sm font-medium text-white hover:bg-ink-light">
+                Download resume
+              </a>
+              <Link to="/how-i-lead" className="rounded-2xl border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 hover:bg-gray-100">
+                How I lead
+              </Link>
             </div>
-
-            <div className="mt-10 grid gap-10 md:grid-cols-2">
-              <div>
-                <h2 className="text-xl font-semibold tracking-tight">When to call me</h2>
-                <ul className="mt-4 space-y-3 text-sm text-gray-700">
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500" />
-                    <span>Reliability incidents or on-call load are becoming leadership problems</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500" />
-                    <span>Your VP Engineering / Head of Platform / SRE leader just left (or is about to)</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500" />
-                    <span>Cloud costs, delivery speed, or operational risk are limiting growth</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500" />
-                    <span>You need senior engineering leadership now, not after a 4-month search</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <div className="rounded-3xl border border-gray-200 bg-gray-50 p-6">
-                  <div className="text-sm font-medium text-gray-900">Actions</div>
-                  <div className="mt-4 grid gap-3">
-                    <a
-                      href="/Jeff_Burkhart_Resume.pdf"
-                      className="inline-flex w-full justify-center rounded-2xl bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-800"
-                      download
-                    >
-                      Download Resume (PDF)
-                    </a>
-
-                    {calendarUrl ? (
-                      <a
-                        href={calendarUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex w-full justify-center rounded-2xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-900 hover:bg-gray-50"
-                      >
-                        Talk through your situation (30-minute intro)
-                      </a>
-                    ) : (
-                      <Link
-                        to="/#contact"
-                        className="inline-flex w-full justify-center rounded-2xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-900 hover:bg-gray-50"
-                      >
-                        Talk through your situation (30-minute intro)
-                      </Link>
-                    )}
-
-                    <Link
-                      to="/case-studies"
-                      className="inline-flex w-full justify-center rounded-2xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-900 hover:bg-gray-50"
-                    >
-                      View Case Studies
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="mt-6 text-sm text-gray-600">
-                  Prefer email?{' '}
-                  <Link className="text-gray-900 underline underline-offset-4 hover:text-gray-700" to="/#contact">
-                    Use the contact form on my site.
-                  </Link>
-                </div>
-              </div>
-            </div>
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Where I’ve worked</h2>
+            <ul className="mt-4 divide-y divide-gray-200 border-y border-gray-200">
+              {ROLES.map(({ company, role, note }) => (
+                <li key={company} className="py-4">
+                  <div className="font-medium text-gray-900">{company}</div>
+                  <div className="text-sm text-gray-700">{role}</div>
+                  <div className="mt-1 text-sm text-gray-600">{note}</div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>
     </div>
   );
 }
-
