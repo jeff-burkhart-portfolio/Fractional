@@ -1,5 +1,4 @@
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import Bridge from '../components/Bridge';
 import Container from '../components/Container';
 import Seo from '../components/Seo';
 import { siteConfig } from '../siteConfig';
@@ -23,12 +22,6 @@ const QUOTES = [
       "He is very good at conflict resolution and can really calm things down. I've seen him build a team from scratch and grow it into a cohesive and a strong team. I would work for Jeff anytime.",
     name: 'Swaminathan Venkataraman',
     role: 'Principal Architect at Sleep Number Labs',
-  },
-  {
-    quote:
-      "Jeff provides clarity in every interaction. He effectively translates strategic priorities to actionable initiatives. He has a rare combination of exceptional interpersonal skills and technical depth.",
-    name: 'Rebecca Davidson',
-    role: 'More than 15 years building AI and scalable software',
   },
 ];
 
@@ -55,53 +48,65 @@ export default function Home() {
         description="Jeff Burkhart leads engineering teams through the shift to AI-driven development. Background in platform, cloud and reliability, from first engineer to leading 100+."
       />
 
-      <section className="relative overflow-hidden bg-gradient-to-b from-ink to-ink-light text-white">
-        <Bridge className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full opacity-60 sm:h-52" />
-        <Container className="relative pb-48 pt-16 sm:pb-60 sm:pt-20">
-          <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
+      <section className="border-b border-gray-200 bg-white">
+        <Container className="pb-12 pt-12 sm:pt-16">
+          <div className="grid items-center gap-10 md:grid-cols-[1fr_18rem] md:gap-16">
             <div>
-              <h1 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
+              <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl">
                 I lead engineering teams through the shift to AI.
               </h1>
-              <p className="mt-5 max-w-xl text-lg text-sand-light">
+              <p className="mt-6 max-w-xl text-lg text-gray-700">
                 The tools are the easy part. I help people do their best work while the ground moves, and I help engineers
                 and executives understand each other.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#contact" className={`${button} bg-sand text-ink hover:bg-sand-light`}>
+                <a href="#contact" className={`${button} bg-ink text-white hover:bg-ink-light`}>
                   Get in touch
                 </a>
-                <Link to="/resume" className={`${button} border border-white/40 text-white hover:bg-white/10`}>
+                <Link to="/resume" className={`${button} border border-ink/30 text-ink hover:bg-gray-50`}>
                   View resume
                 </Link>
               </div>
-              <p className="mt-6 text-sm text-gray-300">
+              <p className="mt-6 text-sm text-gray-700">
                 Looking for a VP or Head of Engineering role, remote or in the Seattle area.{' '}
-                <Link to="/fractional" className="text-sand-light underline underline-offset-4 hover:text-white">
+                <Link to="/fractional" className="underline underline-offset-4 hover:text-ink sm:inline-block">
                   Also open to fractional and interim work.
                 </Link>
               </p>
             </div>
             <img
-              src="/jeff-square.jpg"
+              src="/jeff-portrait.jpg"
               alt="Jeff Burkhart"
-              className="h-40 w-40 rounded-full border-4 border-white/90 object-cover sm:h-56 sm:w-56"
+              width="720"
+              height="900"
+              className="aspect-[4/5] w-56 rounded-2xl object-cover md:w-72"
             />
           </div>
-        </Container>
-      </section>
 
-      <section className="border-b border-gray-200 bg-white py-12">
-        <Container>
           <h2 className="sr-only">Results</h2>
-          <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-12 grid gap-8 border-t border-gray-200 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {RESULTS.map(({ figure, text }) => (
               <div key={figure}>
-                <dt className="text-2xl font-semibold tracking-tight text-ink">{figure}</dt>
+                <dt className="text-2xl font-semibold tracking-tight text-sand-dark">{figure}</dt>
                 <dd className="mt-1 text-gray-700">{text}</dd>
               </div>
             ))}
           </dl>
+        </Container>
+      </section>
+
+      <section className="bg-ink py-14 text-white sm:py-20">
+        <Container>
+          <figure>
+            <blockquote className="max-w-4xl text-2xl font-semibold leading-snug tracking-tight sm:text-4xl sm:leading-tight">
+              “Jeff provides clarity in every interaction. He effectively translates strategic priorities to actionable
+              initiatives. He has a rare combination of exceptional interpersonal skills and technical depth.”
+            </blockquote>
+            <figcaption className="mt-6">
+              <span className="font-medium text-sand">Rebecca Davidson</span>
+              <span className="block text-gray-300">More than 15 years building AI and scalable software</span>
+            </figcaption>
+          </figure>
         </Container>
       </section>
 
@@ -139,7 +144,7 @@ export default function Home() {
       <section className="bg-white py-16">
         <Container>
           <h2 className="text-2xl font-semibold tracking-tight">What people say about working with me</h2>
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
+          <div className="mt-8 grid gap-10 md:grid-cols-2">
             {QUOTES.map(({ quote, name, role }) => (
               <figure key={name} className="flex flex-col">
                 <blockquote className="leading-relaxed text-gray-800">“{quote}”</blockquote>
