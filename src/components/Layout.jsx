@@ -9,6 +9,7 @@ const NAV = [
   { to: '/how-i-lead', label: 'How I Lead' },
   { to: '/case-studies', label: 'Case Studies' },
   { to: '/recommendations', label: 'Recommendations' },
+  { to: '/resume', label: 'Resume' },
   { to: '/#contact', label: 'Contact', hash: true },
 ];
 

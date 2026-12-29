@@ -32,7 +32,7 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-gray-600">
               <li><a className={`${link} break-all`} href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
               <li><a className={link} href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
-              <li><a className={link} href="/Jeff_Burkhart_Resume.pdf" download>Download resume</a></li>
+              <li><Link className={link} to="/resume">Resume</Link></li>
             </ul>
           </div>
         </div>
