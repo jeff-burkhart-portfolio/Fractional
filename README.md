@@ -1,4 +1,4 @@
-# Jeff Burkhart Engineering
+# Jeff Burkhart
 
 This is a Vite + React + Tailwind site.
 
