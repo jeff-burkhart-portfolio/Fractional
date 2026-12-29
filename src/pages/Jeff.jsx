@@ -38,9 +38,9 @@ export default function Jeff() {
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/Jeff_Burkhart_Resume.pdf" download className="rounded-2xl bg-ink px-5 py-3 text-sm font-medium text-white hover:bg-ink-light">
-                Download resume
-              </a>
+              <Link to="/resume" className="rounded-2xl bg-ink px-5 py-3 text-sm font-medium text-white hover:bg-ink-light">
+                View resume
+              </Link>
               <Link to="/how-i-lead" className="rounded-2xl border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-900 hover:bg-gray-100">
                 How I lead
               </Link>

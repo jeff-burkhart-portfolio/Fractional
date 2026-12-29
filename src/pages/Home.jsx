@@ -71,13 +71,9 @@ export default function Home() {
                 <a href="#contact" className={`${button} bg-sand text-ink hover:bg-sand-light`}>
                   Get in touch
                 </a>
-                <a
-                  href="/Jeff_Burkhart_Resume.pdf"
-                  download
-                  className={`${button} border border-white/40 text-white hover:bg-white/10`}
-                >
-                  Download resume
-                </a>
+                <Link to="/resume" className={`${button} border border-white/40 text-white hover:bg-white/10`}>
+                  View resume
+                </Link>
               </div>
               <p className="mt-6 text-sm text-gray-300">
                 Looking for a VP or Head of Engineering role, remote or in the Seattle area.{' '}
