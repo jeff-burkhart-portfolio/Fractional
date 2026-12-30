@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: '#0F2A36', light: '#1B4653' },
+        ink: { DEFAULT: '#17503F', light: '#1F6650' },
         sand: { DEFAULT: '#F3C9A0', light: '#F6D9BC', dark: '#9A5B34' },
       },
     },
